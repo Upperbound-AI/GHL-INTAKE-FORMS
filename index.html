@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CRM Discovery Intake — Upperbound.io</title>
+
+<style>
+  :root {
+    --plum:         #1a0610;
+    --blush:        #f9ede8;
+    --cyan:         #36cdf5;
+    --cyan-dark:    #0a9bbf;
+    --cyan-light:   #d8f5fd;
+    --blush-dark:   #e8d0c5;
+    --plum-mid:     #5a2040;
+    --plum-light:   #9b6880;
+    --white:        #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: var(--blush);
+    color: var(--plum);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── LAYOUT ── */
+  .shell {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--plum);
+    color: var(--blush);
+    padding: 52px 36px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sidebar::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(249,237,232,.08);
+    pointer-events: none;
+  }
+  .sidebar-brand {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(249,237,232,.45);
+    margin-bottom: 32px;
+  }
+  .sidebar-brand span { color: var(--cyan); }
+  .sidebar h2 {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: var(--blush);
+  }
+  .sidebar h2 em {
+    font-style: italic;
+    color: rgba(249,237,232,.5);
+  }
+  .sidebar-desc {
+    font-size: 15px;
+    color: rgba(249,237,232,.55);
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  /* Steps nav */
+  .steps { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    transition: background .2s;
+  }
+  .step-item.active { background: rgba(249,237,232,.08); }
+  .step-item.done { opacity: .55; }
+  .step-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(249,237,232,.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: rgba(249,237,232,.3);
+    margin-top: 1px;
+    transition: all .25s;
+  }
+  .step-item.active .step-dot {
+    border-color: var(--cyan);
+    background: var(--cyan);
+    color: var(--plum);
+  }
+  .step-item.done .step-dot {
+    border-color: rgba(249,237,232,.25);
+    background: rgba(249,237,232,.08);
+    color: rgba(249,237,232,.45);
+  }
+  .step-item.done .step-dot::after { content: '✓'; font-size: 15px; }
+  .step-item.done .step-dot span { display: none; }
+  .step-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(249,237,232,.4);
+    line-height: 1.35;
+    padding-top: 4px;
+  }
+  .step-item.active .step-label { color: var(--blush); }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(249,237,232,.1);
+    font-size: 15px;
+    color: rgba(249,237,232,.3);
+    line-height: 1.7;
+  }
+  .sidebar-footer a { color: rgba(249,237,232,.5); text-decoration: none; }
+
+  /* ── MAIN PANEL ── */
+  .main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--blush);
+  }
+
+  /* Progress bar */
+  .progress-track {
+    height: 4px;
+    background: var(--blush-dark);
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--cyan);
+    transition: width .4s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  /* Panel */
+  .panel {
+    flex: 1;
+    padding: 60px 64px 36px;
+    display: none;
+    animation: fadeUp .3s ease both;
+  }
+  .panel.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-tag {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--cyan-dark);
+    margin-bottom: 12px;
+  }
+  .panel h3 {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.1;
+    color: var(--plum);
+  }
+  .panel h3 em {
+    font-style: italic;
+    color: var(--plum-light);
+  }
+  .panel-desc {
+    font-size: 19px;
+    color: var(--plum-mid);
+    margin-bottom: 40px;
+    max-width: 560px;
+  }
+
+  /* ── FORM FIELDS ── */
+  .field { margin-bottom: 26px; }
+  .field label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--plum);
+  }
+  .field .hint {
+    font-size: 15px;
+    color: var(--plum-light);
+    font-style: italic;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .field input[type=text],
+  .field input[type=email],
+  .field input[type=tel],
+  .field textarea,
+  .field select {
+    width: 100%;
+    border: 2px solid var(--blush-dark);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    color: var(--plum);
+    background: var(--white);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(54,205,245,.15);
+  }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .field.invalid input,
+  .field.invalid textarea { border-color: #e53935; }
+  .field .err {
+    font-size: 15px;
+    color: #e53935;
+    margin-top: 6px;
+    display: none;
+  }
+  .field.invalid .err { display: block; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  /* Checkboxes / Radios */
+  .opts { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .opts.wrap { flex-direction: row; flex-wrap: wrap; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border: 2px solid var(--blush-dark);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 19px;
+    background: var(--white);
+    transition: border-color .15s, background .15s;
+    user-select: none;
+  }
+  .opt:hover { border-color: var(--cyan); background: var(--cyan-light); }
+  .opt input[type=radio],
+  .opt input[type=checkbox] {
+    accent-color: var(--cyan-dark);
+    width: 18px; height: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .opt input:checked ~ span { color: var(--cyan-dark); font-weight: 700; }
+  .opt:has(input:checked) {
+    border-color: var(--cyan);
+    background: var(--cyan-light);
+  }
+
+  /* Callout — flipped: plum bg, blush text */
+  .callout {
+    background: var(--plum);
+    border-left: 4px solid var(--cyan);
+    padding: 18px 22px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    color: var(--blush);
+    font-weight: 600;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .nav {
+    padding: 32px 64px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--blush-dark);
+    gap: 16px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--plum-mid);
+    border: 2px solid var(--blush-dark);
+  }
+  .btn-ghost:hover { border-color: var(--plum); color: var(--plum); }
+  .btn-primary {
+    background: var(--plum);
+    color: var(--blush);
+  }
+  .btn-primary:hover {
+    background: #320b22;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(26,6,16,.25);
+  }
+  .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-submit {
+    background: var(--cyan);
+    color: var(--plum);
+  }
+  .btn-submit:hover {
+    background: #1ab5d9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(54,205,245,.4);
+  }
+  .btn-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .step-counter {
+    font-size: 15px;
+    color: var(--plum-light);
+    font-weight: 600;
+  }
+
+  /* ── SUCCESS ── */
+  .success-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 64px;
+    flex: 1;
+    animation: fadeUp .4s ease both;
+  }
+  .success-screen.active { display: flex; }
+  .success-icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--cyan-light);
+    border: 3px solid var(--cyan);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    margin-bottom: 32px;
+    color: var(--plum);
+  }
+  .success-screen h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--plum);
+  }
+  .success-screen p {
+    font-size: 15px;
+    color: var(--plum-mid);
+    max-width: 440px;
+    line-height: 1.7;
+  }
+
+  /* ── ERROR BANNER ── */
+  .err-banner {
+    display: none;
+    background: #ffebee;
+    border-left: 4px solid #e53935;
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    color: #c62828;
+    margin: 0 64px 24px;
+    font-weight: 600;
+  }
+  .err-banner.show { display: block; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 800px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; padding: 32px 28px 24px; }
+    .steps { display: none; }
+    .panel { padding: 36px 28px 20px; }
+    .nav { padding: 24px 28px 36px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .err-banner { margin: 0 28px 20px; }
+    .panel h3 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">Upperbound<span>.</span>io</div>
+    <h2>CRM Setup<br><em>Discovery</em></h2>
+    <p class="sidebar-desc">Takes about 10 minutes. Your answers shape the entire build — the more detail, the better.</p>
+
+    <nav class="steps" id="stepNav">
+      <div class="step-item active" data-step="0">
+        <div class="step-dot"><span>1</span></div>
+        <div class="step-label">Contact &amp; Company</div>
+      </div>
+      <div class="step-item" data-step="1">
+        <div class="step-dot"><span>2</span></div>
+        <div class="step-label">Current Setup</div>
+      </div>
+      <div class="step-item" data-step="2">
+        <div class="step-dot"><span>3</span></div>
+        <div class="step-label">Sales Process</div>
+      </div>
+      <div class="step-item" data-step="3">
+        <div class="step-dot"><span>4</span></div>
+        <div class="step-label">Communications</div>
+      </div>
+      <div class="step-item" data-step="4">
+        <div class="step-dot"><span>5</span></div>
+        <div class="step-label">Integrations</div>
+      </div>
+      <div class="step-item" data-step="5">
+        <div class="step-dot"><span>6</span></div>
+        <div class="step-label">Goals &amp; Sign Off</div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      Questions? <a href="mailto:juliet@upperbound.io">juliet@upperbound.io</a><br>
+      Upperbound.io · Southwest Florida
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- STEP 1: Contact -->
+    <div class="panel active" id="panel-0">
+      <div class="panel-tag">Step 1 of 6</div>
+      <h3>Contact &amp;<br><em>Company Basics</em></h3>
+      <p class="panel-desc">Let's start with who you are and how to reach you.</p>
+
+      <div class="grid-2">
+        <div class="field" id="f-company">
+          <label>Company Name *</label>
+          <input type="text" name="company_name" placeholder="Your company name"/>
+          <div class="err">Please enter your company name.</div>
+        </div>
+        <div class="field" id="f-contact">
+          <label>Your Name *</label>
+          <input type="text" name="contact_name" placeholder="Full name"/>
+          <div class="err">Please enter your name.</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field" id="f-email">
+          <label>Best Email *</label>
+          <input type="email" name="email" placeholder="you@company.com"/>
+          <div class="err">Please enter a valid email.</div>
+        </div>
+        <div class="field">
+          <label>Best Phone</label>
+          <input type="tel" name="phone" placeholder="(000) 000-0000"/>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Website URL</label>
+          <input type="text" name="website" placeholder="https://"/>
+        </div>
+        <div class="field">
+          <label>Team Size</label>
+          <input type="text" name="team_size" placeholder="e.g. 3, 10, just me..."/>
+        </div>
+      </div>
+      <div class="field">
+        <label>Who will be the main GHL user(s)?</label>
+        <span class="hint">Names and roles — this shapes how we set up permissions and dashboards.</span>
+        <textarea name="ghl_users" placeholder="e.g. Sarah (Owner) handles follow-up. Marcus (Sales) manages the pipeline."></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 2: Current Setup -->
+    <div class="panel" id="panel-1">
+      <div class="panel-tag">Step 2 of 6</div>
+      <h3>Your<br><em>Current Setup</em></h3>
+      <p class="panel-desc">Where things live right now — and how messy it is. Be honest.</p>
+
+      <div class="field">
+        <label>How are you currently tracking leads and customers?</label>
+        <div class="opts wrap">
+          <label class="opt"><input type="checkbox" name="tracking" value="Spreadsheet"/><span>Spreadsheet</span></label>
+          <label class="opt"><input type="checkbox" name="tracking" value="Email inbox"/><span>Email inbox</span></label>
+          <label class="opt"><input type="checkbox" name="tracking" value="Another CRM"/><span>Another CRM</span></label>
+          <label class="opt"><input type="checkbox" name="tracking" value="Sticky notes / nothing formal"/><span>Sticky notes / nothing</span></label>
+          <label class="opt"><input type="checkbox" name="tracking" value="QuickBooks only"/><span>QuickBooks only</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>If you use another CRM, name it</label>
+        <input type="text" name="other_crm" placeholder="HubSpot, Pipedrive, etc."/>
+      </div>
+
+      <div class="field">
+        <label>Roughly how many contacts do you have?</label>
+        <div class="opts wrap">
+          <label class="opt"><input type="radio" name="contact_count" value="Under 500"/><span>Under 500</span></label>
+          <label class="opt"><input type="radio" name="contact_count" value="500–2,000"/><span>500–2,000</span></label>
+          <label class="opt"><input type="radio" name="contact_count" value="2,000–5,000"/><span>2,000–5,000</span></label>
+          <label class="opt"><input type="radio" name="contact_count" value="5,000+"/><span>5,000+</span></label>
+          <label class="opt"><input type="radio" name="contact_count" value="No idea"/><span>No idea</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>How clean is your contact list?</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="list_quality" value="Very clean, export-ready"/><span>Very clean, export-ready</span></label>
+          <label class="opt"><input type="radio" name="list_quality" value="Mostly okay, needs some cleanup"/><span>Mostly okay, needs some cleanup</span></label>
+          <label class="opt"><input type="radio" name="list_quality" value="It's a mess, honestly"/><span>It's a mess, honestly</span></label>
+          <label class="opt"><input type="radio" name="list_quality" value="Scattered across multiple places"/><span>Scattered across multiple places</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>What tools are you currently using?</label>
+        <div class="opts wrap">
+          <label class="opt"><input type="checkbox" name="tools" value="QuickBooks"/><span>QuickBooks</span></label>
+          <label class="opt"><input type="checkbox" name="tools" value="Asana"/><span>Asana</span></label>
+          <label class="opt"><input type="checkbox" name="tools" value="Google Workspace"/><span>Google Workspace</span></label>
+          <label class="opt"><input type="checkbox" name="tools" value="Slack"/><span>Slack</span></label>
+          <label class="opt"><input type="checkbox" name="tools" value="Shopify"/><span>Shopify</span></label>
+          <label class="opt"><input type="checkbox" name="tools" value="Mailchimp / Klaviyo"/><span>Mailchimp / Klaviyo</span></label>
+          <label class="opt"><input type="checkbox" name="tools" value="Meta / Google Ads"/><span>Meta / Google Ads</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Any other tools not listed?</label>
+        <input type="text" name="other_tools" placeholder="List anything else your team uses regularly"/>
+      </div>
+    </div>
+
+    <!-- STEP 3: Sales Process -->
+    <div class="panel" id="panel-2">
+      <div class="panel-tag">Step 3 of 6</div>
+      <h3>Sales &amp;<br><em>Customer Journey</em></h3>
+      <p class="panel-desc">This is the most important section. How does a deal actually move through your business?</p>
+
+      <div class="callout">Walk us through what happens from the moment someone expresses interest to the moment money changes hands. Write it out like you're explaining it to a new hire.</div>
+
+      <div class="field" id="f-sales">
+        <label>Describe your sales process step by step *</label>
+        <textarea name="sales_process" style="min-height:120px" placeholder="e.g. 1. Customer fills out form. 2. We call within 24hrs. 3. We send a quote. 4. They approve and pay deposit. 5. Production starts..."></textarea>
+        <div class="err">Please describe your sales process.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Average deal / order size</label>
+          <input type="text" name="avg_deal_size" placeholder="e.g. $2,500 average"/>
+        </div>
+        <div class="field">
+          <label>Typical time to close</label>
+          <input type="text" name="sales_cycle" placeholder="e.g. 3–5 days, 2 weeks..."/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Where do most of your leads come from?</label>
+        <div class="opts wrap">
+          <label class="opt"><input type="checkbox" name="lead_sources" value="Referrals / word of mouth"/><span>Referrals / word of mouth</span></label>
+          <label class="opt"><input type="checkbox" name="lead_sources" value="Website / web forms"/><span>Website / web forms</span></label>
+          <label class="opt"><input type="checkbox" name="lead_sources" value="Google / paid ads"/><span>Google / paid ads</span></label>
+          <label class="opt"><input type="checkbox" name="lead_sources" value="Social media"/><span>Social media</span></label>
+          <label class="opt"><input type="checkbox" name="lead_sources" value="Trade shows / events"/><span>Trade shows / events</span></label>
+          <label class="opt"><input type="checkbox" name="lead_sources" value="Cold outreach"/><span>Cold outreach</span></label>
+          <label class="opt"><input type="checkbox" name="lead_sources" value="Repeat customers"/><span>Repeat customers</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: Communications -->
+    <div class="panel" id="panel-3">
+      <div class="panel-tag">Step 4 of 6</div>
+      <h3>Communications<br>&amp; <em>Automation</em></h3>
+      <p class="panel-desc">How you currently talk to leads and customers — and what you wish happened automatically.</p>
+
+      <div class="field">
+        <label>Are you currently doing any email or SMS marketing?</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="marketing_status" value="Yes, actively"/><span>Yes, actively</span></label>
+          <label class="opt"><input type="radio" name="marketing_status" value="We've tried it but inconsistently"/><span>We've tried it but inconsistently</span></label>
+          <label class="opt"><input type="radio" name="marketing_status" value="No, not at all"/><span>No, not at all</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>What email / phone does your team communicate from?</label>
+        <span class="hint">This is what we'll set up in GHL for sending messages.</span>
+        <input type="text" name="sending_contact" placeholder="info@company.com / (239) 000-0000"/>
+      </div>
+
+      <div class="field">
+        <label>What automations would save your team the most time?</label>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="automations" value="Automatic follow-up after a quote is sent"/><span>Automatic follow-up after a quote is sent</span></label>
+          <label class="opt"><input type="checkbox" name="automations" value="Order confirmation / status updates"/><span>Order confirmation / status updates</span></label>
+          <label class="opt"><input type="checkbox" name="automations" value="Review requests after job completion"/><span>Review requests after job completion</span></label>
+          <label class="opt"><input type="checkbox" name="automations" value="Re-engagement messages to past customers"/><span>Re-engagement messages to past customers</span></label>
+          <label class="opt"><input type="checkbox" name="automations" value="Appointment / consultation reminders"/><span>Appointment / consultation reminders</span></label>
+          <label class="opt"><input type="checkbox" name="automations" value="New lead notifications to the team"/><span>New lead notifications to the team</span></label>
+          <label class="opt"><input type="checkbox" name="automations" value="Invoice / payment reminders"/><span>Invoice / payment reminders</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: Integrations -->
+    <div class="panel" id="panel-4">
+      <div class="panel-tag">Step 5 of 6</div>
+      <h3>Integrations &amp;<br><em>Consolidation</em></h3>
+      <p class="panel-desc">Let's figure out what connects, what replaces, and what stays.</p>
+
+      <div class="field">
+        <label>What do you use for accounting / invoicing?</label>
+        <div class="opts wrap">
+          <label class="opt"><input type="checkbox" name="quickbooks_use" value="Creating and sending invoices"/><span>Creating &amp; sending invoices</span></label>
+          <label class="opt"><input type="checkbox" name="quickbooks_use" value="Tracking payments received"/><span>Tracking payments</span></label>
+          <label class="opt"><input type="checkbox" name="quickbooks_use" value="Managing customer records"/><span>Managing customer records</span></label>
+          <label class="opt"><input type="checkbox" name="quickbooks_use" value="Estimates / quotes"/><span>Estimates / quotes</span></label>
+          <label class="opt"><input type="checkbox" name="quickbooks_use" value="Expenses and bookkeeping"/><span>Expenses &amp; bookkeeping</span></label>
+          <label class="opt"><input type="checkbox" name="quickbooks_use" value="Payroll"/><span>Payroll</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>What's the #1 thing you wish happened automatically between your accounting software and your CRM?</label>
+        <span class="hint">e.g. "When a deal closes, automatically create an invoice in QuickBooks"</span>
+        <textarea name="qb_automation_wish" placeholder="The manual step you hate doing most..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>How does your team currently use your project management tool?</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="asana_use" value="Sales tasks and follow-up tracking"/><span>Sales tasks and follow-up tracking</span></label>
+          <label class="opt"><input type="radio" name="asana_use" value="Production / fulfillment workflow (order in → work begins → delivered)"/><span>Production / fulfillment workflow (order in → work begins → delivered)</span></label>
+          <label class="opt"><input type="radio" name="asana_use" value="General internal task management"/><span>General internal task management</span></label>
+          <label class="opt"><input type="radio" name="asana_use" value="We use it loosely — not consistently"/><span>We use it loosely — not consistently</span></label>
+          <label class="opt"><input type="radio" name="asana_use" value="Honestly, not much — open to replacing it"/><span>Honestly, not much — open to replacing it</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Is your website currently capturing leads?</label>
+        <div class="opts wrap">
+          <label class="opt"><input type="radio" name="web_form" value="Yes, and it works well"/><span>Yes, and it works well</span></label>
+          <label class="opt"><input type="radio" name="web_form" value="Yes, but nobody follows up on it"/><span>Yes, but nobody follows up</span></label>
+          <label class="opt"><input type="radio" name="web_form" value="No form currently"/><span>No form currently</span></label>
+          <label class="opt"><input type="radio" name="web_form" value="Not sure"/><span>Not sure</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6: Goals -->
+    <div class="panel" id="panel-5">
+      <div class="panel-tag">Step 6 of 6</div>
+      <h3>Goals &amp;<br><em>Sign Off</em></h3>
+      <p class="panel-desc">Last section. Tell us what success looks like so we can build toward it.</p>
+
+      <div class="field" id="f-success">
+        <label>What does "this was worth it" look like 90 days from now? *</label>
+        <span class="hint">Be specific. What would have to be true for you to consider this a success?</span>
+        <textarea name="success_definition" style="min-height:100px" placeholder="e.g. Our team isn't manually chasing quotes anymore. Customers get follow-up automatically. I can see where every lead stands at any moment."></textarea>
+        <div class="err">Please share what success looks like for you.</div>
+      </div>
+
+      <div class="field" id="f-problem">
+        <label>What's the #1 problem you're hoping GHL solves? *</label>
+        <textarea name="top_problem" placeholder="Be honest — what's the biggest pain point driving this decision?"></textarea>
+        <div class="err">Please share your top problem.</div>
+      </div>
+
+      <div class="field">
+        <label>Anything else we should know?</label>
+        <textarea name="other_notes" placeholder="Past tech experiences, team hesitations, tight deadlines, budget considerations..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Your signature (type your full name to confirm)</label>
+        <input type="text" name="signature" placeholder="Type your full name"/>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">✓</div>
+      <h3>You're all set.</h3>
+      <p>Your intake has been submitted. Juliet will review your answers and reach out within 1–2 business days with next steps.<br><br>Talk soon.</p>
+    </div>
+
+    <!-- ERROR BANNER -->
+    <div class="err-banner" id="errBanner">
+      Something went wrong submitting your form. Please try again or email juliet@upperbound.io directly.
+    </div>
+
+    <!-- NAV -->
+    <div class="nav" id="navBar">
+      <button class="btn btn-ghost" id="btnBack" onclick="navigate(-1)" style="visibility:hidden">← Back</button>
+      <span class="step-counter" id="stepCounter">1 of 6</span>
+      <button class="btn btn-primary" id="btnNext" onclick="navigate(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─────────────────────────────────────────────
+  // 🔧 PASTE YOUR GHL INBOUND WEBHOOK URL HERE
+  // ─────────────────────────────────────────────
+  const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/AVl5j2kzkAUU8bPz96ZD/webhook-trigger/41ed6568-d976-458a-b4da-e6e756c29830";
+  // ─────────────────────────────────────────────
+
+  let current = 0;
+  const total = 6;
+
+  function getPanel(i) { return document.getElementById('panel-' + i); }
+  function getNavItems() { return document.querySelectorAll('#stepNav .step-item'); }
+
+  function updateUI() {
+    // Panels
+    document.querySelectorAll('.panel').forEach((p, i) => {
+      p.classList.toggle('active', i === current);
+    });
+
+    // Sidebar nav
+    getNavItems().forEach((item, i) => {
+      item.classList.remove('active', 'done');
+      if (i === current) item.classList.add('active');
+      if (i < current) item.classList.add('done');
+    });
+
+    // Progress
+    document.getElementById('progressFill').style.width = ((current + 1) / total * 100) + '%';
+
+    // Counter
+    document.getElementById('stepCounter').textContent = (current + 1) + ' of ' + total;
+
+    // Back button
+    document.getElementById('btnBack').style.visibility = current === 0 ? 'hidden' : 'visible';
+
+    // Next/Submit button
+    const btn = document.getElementById('btnNext');
+    if (current === total - 1) {
+      btn.textContent = 'Submit →';
+      btn.className = 'btn btn-submit';
+      btn.onclick = submitForm;
+    } else {
+      btn.textContent = 'Next →';
+      btn.className = 'btn btn-primary';
+      btn.onclick = () => navigate(1);
+    }
+  }
+
+  function validate() {
+    let ok = true;
+
+    // Clear all invalid states
+    document.querySelectorAll('.field.invalid').forEach(f => f.classList.remove('invalid'));
+
+    if (current === 0) {
+      const company = document.querySelector('[name=company_name]');
+      const contact = document.querySelector('[name=contact_name]');
+      const email   = document.querySelector('[name=email]');
+      if (!company.value.trim()) { document.getElementById('f-company').classList.add('invalid'); ok = false; }
+      if (!contact.value.trim()) { document.getElementById('f-contact').classList.add('invalid'); ok = false; }
+      if (!email.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) { document.getElementById('f-email').classList.add('invalid'); ok = false; }
+    }
+
+    if (current === 2) {
+      const sp = document.querySelector('[name=sales_process]');
+      if (!sp.value.trim()) { document.getElementById('f-sales').classList.add('invalid'); ok = false; }
+    }
+
+    if (current === 5) {
+      const sd = document.querySelector('[name=success_definition]');
+      const tp = document.querySelector('[name=top_problem]');
+      if (!sd.value.trim()) { document.getElementById('f-success').classList.add('invalid'); ok = false; }
+      if (!tp.value.trim()) { document.getElementById('f-problem').classList.add('invalid'); ok = false; }
+    }
+
+    return ok;
+  }
+
+  function navigate(dir) {
+    if (dir === 1 && !validate()) {
+      getPanel(current).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    current = Math.max(0, Math.min(total - 1, current + dir));
+    updateUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function collectData() {
+    const data = {};
+    const form = document.querySelectorAll('input, textarea, select');
+    form.forEach(el => {
+      if (!el.name) return;
+      if (el.type === 'checkbox') {
+        if (!data[el.name]) data[el.name] = [];
+        if (el.checked) data[el.name].push(el.value);
+      } else if (el.type === 'radio') {
+        if (el.checked) data[el.name] = el.value;
+      } else {
+        if (el.value.trim()) data[el.name] = el.value.trim();
+      }
+    });
+
+    // Join arrays into readable strings for GHL
+    Object.keys(data).forEach(k => {
+      if (Array.isArray(data[k])) data[k] = data[k].join(', ');
+    });
+
+    data.submitted_at = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
+    data.form_source = 'Upperbound CRM Discovery Intake';
+    return data;
+  }
+
+  async function submitForm() {
+    if (!validate()) return;
+
+    const btn = document.getElementById('btnNext');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+    document.getElementById('errBanner').classList.remove('show');
+
+    const payload = collectData();
+
+    try {
+      const res = await fetch(GHL_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) throw new Error('Non-200 response');
+
+      // Success
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('successScreen').classList.add('active');
+      document.getElementById('navBar').style.display = 'none';
+      document.getElementById('progressFill').style.width = '100%';
+      getNavItems().forEach(i => i.classList.add('done'));
+
+    } catch (e) {
+      document.getElementById('errBanner').classList.add('show');
+      btn.disabled = false;
+      btn.textContent = 'Submit →';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  // Init
+  updateUI();
+</script>
+</body>
+</html>
