@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Upperbound.io × Elevation Marketing — Choose Your Agreement</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink:       #0e0e0e;
+    --paper:     #f8f6f1;
+    --rule:      #d4cfc4;
+    --accent:    #1a3a2a;
+    --accent-lt: #2d5c42;
+    --gold:      #c9a84c;
+    --gold-lt:   #f5edd8;
+    --muted:     #6b6560;
+    --danger:    #8b2020;
+    --field-bg:  #ffffff;
+    --radius:    4px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .page-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* ── LETTERHEAD ── */
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+    gap: 24px;
+  }
+  .letterhead-left .agency {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .letterhead-left .tagline {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 3px;
+  }
+  .letterhead-right {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .letterhead-right a { color: var(--accent-lt); text-decoration: none; }
+
+  /* ── INTRO ── */
+  .chooser-intro {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .chooser-intro h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .chooser-intro p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ── OPTION SELECTOR CARDS ── */
+  .option-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  @media(max-width:620px){ .option-cards { grid-template-columns: 1fr; } }
+
+  .option-card {
+    border: 2px solid var(--rule);
+    border-radius: 8px;
+    padding: 28px 24px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    position: relative;
+  }
+  .option-card:hover {
+    border-color: var(--accent-lt);
+    box-shadow: 0 4px 20px rgba(26,58,42,0.1);
+    transform: translateY(-2px);
+  }
+  .option-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 6px 24px rgba(26,58,42,0.18);
+  }
+  .option-card.selected-2 {
+    border-color: var(--gold);
+    box-shadow: 0 6px 24px rgba(201,168,76,0.22);
+  }
+  .option-card .badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+  .badge-1 { background: rgba(26,58,42,0.1); color: var(--accent); }
+  .badge-2 { background: var(--gold-lt); color: #7a5c1a; }
+  .recommended-tag {
+    position: absolute;
+    top: -12px;
+    right: 18px;
+    background: var(--gold);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 12px;
+    border-radius: 20px;
+  }
+  .option-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .option-card .price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+  .option-card .price-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .option-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .option-card ul li {
+    font-size: 13px;
+    color: #2a2a2a;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .option-card ul li::before {
+    content: '✓';
+    color: var(--accent-lt);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .option-card ul li.extra::before { content: '★'; color: var(--gold); }
+  .select-btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 11px;
+    border-radius: var(--radius);
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.18s, color 0.18s;
+  }
+  .option-card.selected .select-btn,
+  .option-card.selected-2 .select-btn {
+    background: var(--accent);
+    color: #fff;
+  }
+  .option-card.selected-2 .select-btn { background: var(--gold); border-color: var(--gold); }
+
+  /* ── CONTRACT PANELS ── */
+  .contract-panel { display: none; }
+  .contract-panel.active { display: block; }
+
+  /* ── SECTION ── */
+  section { margin-bottom: 40px; }
+  .section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  p { color: #2a2a2a; margin-bottom: 10px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── CONTRACT HEADER BANNER ── */
+  .contract-banner {
+    border-radius: 6px;
+    padding: 20px 28px;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .banner-1 { background: var(--accent); }
+  .banner-2 { background: linear-gradient(120deg, #1a3a2a 60%, #7a5c1a); }
+  .contract-banner .ban-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #fff;
+  }
+  .contract-banner .ban-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 3px;
+  }
+  .contract-banner .ban-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: var(--gold);
+    text-align: right;
+  }
+  .contract-banner .ban-price-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    text-align: right;
+    margin-top: 2px;
+  }
+
+  /* ── DELIVERABLES TABLE ── */
+  .deliverables {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .deliverables thead tr { background: var(--accent); color: #fff; }
+  .deliverables thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .deliverables tbody tr { border-bottom: 1px solid var(--rule); transition: background 0.15s; }
+  .deliverables tbody tr:hover { background: rgba(26,58,42,0.04); }
+  .deliverables td { padding: 11px 14px; vertical-align: top; }
+  .deliverables td:first-child { font-weight: 600; width: 38%; color: var(--accent); font-size: 13px; }
+  .deliverables td:last-child { color: #3a3a3a; }
+  .deliverables tr.bonus-row { background: var(--gold-lt); }
+  .deliverables tr.bonus-row td:first-child { color: #7a5c1a; }
+  .bonus-label {
+    display: inline-block;
+    font-size: 9px;
+    background: var(--gold);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* ── INVEST BOX ── */
+  .invest-box {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    padding: 28px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+  .invest-box.gold-box { background: linear-gradient(120deg, #1a3a2a 50%, #5c4010); }
+  .invest-item .label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+  .invest-item .value { font-family: 'DM Serif Display', serif; font-size: 28px; color: #fff; }
+  .invest-item .value.gold { color: var(--gold); }
+  .invest-item .sub { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 3px; }
+  .invest-divider { width: 1px; height: 60px; background: rgba(255,255,255,0.2); }
+
+  /* ── PERFORMANCE GUARANTEE ── */
+  .guarantee-box {
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+    padding: 22px 26px;
+    background: var(--gold-lt);
+    margin-top: 8px;
+  }
+  .guarantee-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: #7a5c1a;
+    margin-bottom: 10px;
+  }
+  .guarantee-tiers { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .tier {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    background: #fff;
+    border-radius: var(--radius);
+    border-left: 3px solid var(--gold);
+  }
+  .tier .tier-label { font-size: 12px; font-weight: 700; color: #7a5c1a; min-width: 90px; }
+  .tier .tier-desc { font-size: 13px; color: #3a3a3a; }
+
+  /* ── TERMS GRID ── */
+  .terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
+  @media(max-width: 580px) { .terms-grid { grid-template-columns: 1fr; } }
+  .term-card { border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px 18px; background: var(--field-bg); }
+  .term-card .term-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+  .term-card p { font-size: 13.5px; color: #3a3a3a; }
+
+  /* ── INITIALS ── */
+  .initial-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 18px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+  }
+  .initial-row:last-child { margin-bottom: 0; }
+  .initial-box { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .initial-box input[type="text"] {
+    width: 64px; height: 44px;
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius);
+    text-align: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    background: #f0f7f3;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .initial-box input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.18); }
+  .init-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .initial-text { font-size: 13.5px; color: #2a2a2a; line-height: 1.55; }
+  .initial-text strong { color: var(--accent); }
+
+  /* ── SIGNATURE BLOCK ── */
+  .sig-block { background: #fff; border: 1.5px solid var(--accent); border-radius: 6px; padding: 32px; margin-top: 8px; }
+  .sig-block h3 { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--accent); margin-bottom: 20px; }
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width: 560px) { .sig-grid { grid-template-columns: 1fr; } }
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  .field-group label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+  .field-group input[type="text"],
+  .field-group input[type="email"],
+  .field-group input[type="date"] {
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--field-bg);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  .field-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,58,42,0.12); }
+  .field-group.full { grid-column: 1 / -1; }
+  .typed-sig-wrap { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+  .typed-sig-note { font-size: 11px; color: var(--muted); font-style: italic; }
+  .typed-sig-field {
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--accent);
+    background: #f0f7f3;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .typed-sig-field:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.18); }
+  .typed-sig-field::placeholder { color: rgba(26,58,42,0.3); font-style: italic; }
+  .sig-agree {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 8px;
+    padding: 14px 16px;
+    background: #f0f7f3;
+    border-radius: var(--radius);
+    border: 1px solid rgba(26,58,42,0.25);
+  }
+  .sig-agree input[type="checkbox"] { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+  .sig-agree label { font-size: 13px; color: #2a2a2a; line-height: 1.55; cursor: pointer; }
+  .sig-agree label strong { color: var(--accent); }
+
+  /* ── SUBMIT ── */
+  .submit-wrap { margin-top: 28px; text-align: center; }
+  .btn-submit {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 16px 52px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(26,58,42,0.25);
+  }
+  .btn-submit:hover { background: var(--accent-lt); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,58,42,0.32); }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled { background: var(--muted); cursor: not-allowed; transform: none; box-shadow: none; }
+  .submit-note { margin-top: 10px; font-size: 12px; color: var(--muted); font-style: italic; }
+  .status-msg { display: none; padding: 16px 20px; border-radius: var(--radius); font-size: 14px; margin-top: 20px; text-align: center; }
+  .status-msg.success { background: #e8f5ee; border: 1px solid #2d5c42; color: #1a3a2a; }
+  .status-msg.error { background: #fdf0f0; border: 1px solid #8b2020; color: #8b2020; }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  input.invalid { border-color: var(--danger) !important; }
+
+  /* ── BACK LINK ── */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--accent-lt);
+    cursor: pointer;
+    margin-bottom: 32px;
+    text-decoration: none;
+    border: none;
+    background: none;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .back-link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- LETTERHEAD -->
+  <div class="letterhead">
+    <div class="letterhead-left">
+      <div class="agency">Upperbound.io</div>
+      <div class="tagline">AI Automation for Local Business · Southwest Florida</div>
+    </div>
+    <div class="letterhead-right">
+      juliet@upperbound.io<br>
+      +1 (239) 986-5413<br>
+      <a href="https://upperbound.io">upperbound.io</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       CHOOSER SCREEN
+  ══════════════════════════════════════ -->
+  <div id="chooserScreen">
+    <div class="chooser-intro">
+      <h1>Elevation Marketing<br><em style="font-size:20px;color:var(--muted);">Select Your Service Agreement</em></h1>
+      <p>Review both options below and click the one you'd like to sign. You can read the full contract before submitting anything.</p>
+    </div>
+
+    <div class="option-cards">
+
+      <!-- OPTION 1 -->
+      <div class="option-card" id="card1" onclick="selectOption(1)">
+        <div class="badge badge-1">Option 1</div>
+        <h2>CRM Setup Only</h2>
+        <div class="price">$1,500</div>
+        <div class="price-note">Paid in full · + $497/mo retainer</div>
+        <ul>
+          <li>GHL Sub-Account Setup</li>
+          <li>Custom Pipeline Build</li>
+          <li>Contact Import &amp; Tagging</li>
+          <li>6 Automation Workflows</li>
+          <li>Lead Capture Form</li>
+          <li>Email &amp; SMS Setup</li>
+          <li>QuickBooks + Trello Integration</li>
+          <li>90-Min Team Training + Recording</li>
+          <li>30-Day Support Window</li>
+        </ul>
+        <button class="select-btn" id="selectBtn1">Select Option 1 →</button>
+      </div>
+
+      <!-- OPTION 2 -->
+      <div class="option-card" id="card2" onclick="selectOption(2)">
+        <div class="recommended-tag">Most Popular</div>
+        <div class="badge badge-2">Option 2</div>
+        <h2>Full Package + DBR</h2>
+        <div class="price">$3,700</div>
+        <div class="price-note">50% deposit at signing · + $497/mo retainer</div>
+        <ul>
+          <li>Everything in Option 1</li>
+          <li class="extra">DBR Campaign — 3-Touch SMS + Email</li>
+          <li class="extra">2,000 Contact Database Reactivation</li>
+          <li class="extra">Supplier Retargeting Sequence</li>
+          <li class="extra">Social Lead Capture Automation</li>
+          <li class="extra">Tiered Performance Guarantee</li>
+        </ul>
+        <button class="select-btn" id="selectBtn2">Select Option 2 →</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       CONTRACT — OPTION 1
+  ══════════════════════════════════════ -->
+  <div class="contract-panel" id="panel1">
+    <button class="back-link" onclick="goBack()">← Choose a different option</button>
+
+    <div class="contract-banner banner-1">
+      <div>
+        <div class="ban-title">Option 1 — CRM Setup Only</div>
+        <div class="ban-sub">Elevation Marketing × Upperbound.io · Service Agreement</div>
+      </div>
+      <div>
+        <div class="ban-price">$1,500</div>
+        <div class="ban-price-note">Paid in full within 3 business days</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-label">Section 1 — Scope of Work</div>
+      <h2>What's Included</h2>
+      <p>Upperbound.io agrees to deliver the following services for Elevation Marketing upon receipt of full payment:</p>
+      <table class="deliverables">
+        <thead><tr><th>Deliverable</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>GHL Sub-Account Setup</td><td>Full account configuration — branding, business info, user roles, and permissions.</td></tr>
+          <tr><td>Pipeline Build</td><td>Custom sales pipeline mapped to your actual sales process, from first contact to closed/won.</td></tr>
+          <tr><td>Contact Import &amp; Tagging</td><td>Import of existing contact list (CSV), deduplication, and tagging by type, status, or source.</td></tr>
+          <tr><td>6 Automation Workflows</td><td>Quote Follow-Up · New Lead Welcome · Post-Order Review Request · Appointment Reminders · Referral Request · Invoice &amp; Payment Follow-Up.</td></tr>
+          <tr><td>Lead Capture Form</td><td>GHL-native web form connected to your pipeline with embed code for your website.</td></tr>
+          <tr><td>Email &amp; SMS Setup</td><td>Sending email connected, LC Phone or existing number provisioned and tested.</td></tr>
+          <tr><td>QuickBooks Integration</td><td>Zapier connection between GHL and QuickBooks to reduce double-entry and automate invoice triggers.</td></tr>
+          <tr><td>Trello Integration</td><td>GHL won deal → auto-create Trello card. Your team keeps using Trello exactly as they do now.</td></tr>
+          <tr><td>Team Training Session</td><td>One live walkthrough (up to <strong>90 minutes</strong>) covering pipeline, communications, and dashboard. Recording provided.</td></tr>
+          <tr><td>30-Day Support Window</td><td>Post-launch email support for questions, small tweaks, and clarifications. Response within 1 business day.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="section-label">Section 2 — Not Included</div>
+      <h2>Scope Exclusions</h2>
+      <p>The following are <strong>not included</strong> in Option 1 and are available as a separate engagement at any time:</p>
+      <div class="terms-grid" style="margin-top:8px;">
+        <div class="term-card" style="border-left:3px solid var(--danger);">
+          <div class="term-title" style="color:var(--danger);">Not Included</div>
+          <p>Database Reactivation (DBR) Campaign<br>Supplier Retargeting Sequence<br>Social Lead Capture Automation<br>Performance Guarantee</p>
+        </div>
+        <div class="term-card" style="border-left:3px solid var(--gold);">
+          <div class="term-title" style="color:#7a5c1a;">Add-On Available</div>
+          <p>All four items above are available as a standalone DBR engagement at <strong>$2,200</strong> (full payment required at time of engagement) whenever you're ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Section 3 — Investment</div>
+      <h2>Fees &amp; Payment Terms</h2>
+      <div class="invest-box">
+        <div class="invest-item">
+          <div class="label">One-Time Setup Fee</div>
+          <div class="value gold">$1,500</div>
+          <div class="sub">Paid in full · Due within 3 business days of signing</div>
+        </div>
+        <div class="invest-divider"></div>
+        <div class="invest-item">
+          <div class="label">Monthly Retainer</div>
+          <div class="value">$497<span style="font-size:15px;font-family:'DM Sans',sans-serif;font-weight:300;">/mo</span></div>
+          <div class="sub">90-day initial contract · then month-to-month</div>
+        </div>
+        <div class="invest-divider"></div>
+        <div class="invest-item">
+          <div class="label">DBR Add-On (When Ready)</div>
+          <div class="value">$2,200</div>
+          <div class="sub">Available separately at any time</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Section 4 — Key Terms</div>
+      <h2>Terms &amp; Conditions</h2>
+      <div class="terms-grid">
+        <div class="term-card">
+          <div class="term-title">Payment</div>
+          <p>$1,500 paid in full within 3 business days of signing. No split payment. Work begins upon receipt of full payment.</p>
+        </div>
+        <div class="term-card">
+          <div class="term-title">Retainer</div>
+          <p>$497/month · 90-day initial contract, then month-to-month. Cancel after 90 days with no penalty. Includes Zapier costs. Zapier transfers to client if retainer is cancelled.</p>
+        </div>
+        <div class="term-card">
+          <div class="term-title">Ownership</div>
+          <p>All work product is owned by the client from day one. GHL account is set up in the client's name. Client keeps everything if the engagement ends.</p>
+        </div>
+        <div class="term-card">
+          <div class="term-title">GHL Plan</div>
+          <p>Client sets up their own GHL Agency Plan at $497/mo using Juliet Robinson's (Upperbound.io) affiliate link. 30 days free + 50% off for 3 months currently available.</p>
+        </div>
+        <div class="term-card" style="grid-column:1/-1;">
+          <div class="term-title">Validity</div>
+          <p>This agreement is valid through <strong>June 30, 2026</strong>. After that date, pricing is subject to change.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Section 5 — Client Acknowledgment</div>
+      <h2>Please Initial to Acknowledge Each Term</h2>
+      <div class="initial-row">
+        <div class="initial-box"><input type="text" id="p1-init-payment" maxlength="5" placeholder="—"/><span class="init-label">Initials</span></div>
+        <div class="initial-text"><strong>Payment Terms:</strong> I understand the full $1,500 setup fee is due within 3 business days of signing. Work does not begin until payment is received. No split-payment option applies.</div>
+      </div>
+      <div class="initial-row">
+        <div class="initial-box"><input type="text" id="p1-init-retainer" maxlength="5" placeholder="—"/><span class="init-label">Initials</span></div>
+        <div class="initial-text"><strong>Monthly Retainer:</strong> I understand a $497/month retainer begins after project launch with a 90-day initial commitment, then month-to-month. Cancel after 90 days with no penalty.</div>
+      </div>
+      <div class="initial-row">
+        <div class="initial-box"><input type="text" id="p1-init-ownership" maxlength="5" placeholder="—"/><span class="init-label">Initials</span></div>
+        <div class="initial-text"><strong>Ownership:</strong> I understand all deliverables and the GHL account are owned by me (the client) from day one. I retain everything if this engagement ends.</div>
+      </div>
+      <div class="initial-row">
+        <div class="initial-box"><input type="text" id="p1-init-exclusions" maxlength="5" placeholder="—"/><span class="init-label">Initials</span></div>
+        <div class="initial-text"><strong>Scope Exclusions:</strong> I understand the DBR campaign, supplier retargeting, social lead capture, and performance guarantee are not included in Option 1 and are available separately at $2,200.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Section 6 — Execution</div>
+      <div class="sig-block">
+        <h3>Client Signature — Option 1</h3>
+        <div class="sig-grid">
+          <div class="field-group"><label for="p1-name">Full Legal Name</label><input type="text" id="p1-name" placeholder="Your full name" autocomplete="name"/></div>
+          <div class="field-group"><label for="p1-title">Title / Role</label><input type="text" id="p1-title" placeholder="e.g. Owner, CEO"/></div>
+          <div class="field-group"><label for="p1-company">Company Name</label><input type="text" id="p1-company" placeholder="Elevation Marketing"/></div>
+          <div class="field-group"><label for="p1-email">Email Address</label><input type="email" id="p1-email" placeholder="your@email.com" autocomplete="email"/></div>
+          <div class="field-group"><label for="p1-date">Date of Signing</label><input type="date" id="p1-date"/></div>
+          <div class="typed-sig-wrap">
+            <label style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:600;">Electronic Signature</label>
+            <span class="typed-sig-note">Type your full name below. Your typed name constitutes a legally binding electronic signature.</span>
+            <input type="text" class="typed-sig-field" id="p1-esig" placeholder="Sign here — type your full name" autocomplete="off"/>
+          </div>
+          <div class="sig-agree">
+            <input type="checkbox" id="p1-agree"/>
+            <label for="p1-agree">By checking this box and submitting, I agree to the <strong>Upperbound.io Service Agreement — Option 1 (CRM Setup Only)</strong> including all payment terms, scope, and key terms. I understand this is a legally binding agreement.</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="submit-wrap">
+      <button class="btn-submit" id="submitBtn1" onclick="submitContract(1)">Submit Signed Agreement — Option 1 →</button>
+      <div class="submit-note">Your submission is timestamped and a copy will be sent to juliet@upperbound.io.</div>
+      <div class="status-msg success" id="success1">✓ Agreement received! We'll be in touch within 1 business day to confirm next steps and send the payment link.</div>
+      <div class="status-msg error" id="error1">Something went wrong. Please email juliet@upperbound.io directly or try again.</div>
+    </div>
+  </div><!-- /panel1 -->
+
+
+  <!-- ══════════════════════════════════════
+       CONTRACT — OPTION 2
+  ══════════════════════════════════════ -->
+  <div class="contract-panel" id="panel2">
+    <button class="back-link" onclick="goBack()">← Choose a different option</button>
+
+    <div class="contract-banner banner-2">
+      <div>
+        <div class="ban-title">Option 2 — Full Package + DBR Campaign</div>
+        <div class="ban-sub">Elevation Marketing × Upperbound.io · Service Agreement</div>
+      </div>
+      <div>
+        <div class="ban-price">$3,700</div>
+        <div class="ban-price-note">50% deposit ($1,850) at signing · remainder at launch</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-label">Section 1 — Scope of Work</div>
+      <h2>What's Included</h2>
+      <p>Upperbound.io agrees to deliver the full CRM setup plus the complete Database Reactivation campaign for Elevation Marketing, as described below:</p>
+      <table class="deliverables">
+        <thead><tr><th>Deliverable</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>GHL Sub-Account Setup</td><td>Full account configuration — branding, business info, user roles, and permissions.</td></tr>
+          <tr><td>Pipeline Build</td><td>Custom sales pipeline mapped to your actual sales process, from first contact to closed/won.</td></tr>
+          <tr><td>Contact Import &amp; Tagging</td><td>Import of existing contact list (CSV), deduplication, and tagging by type, status, or source.</td></tr>
+          <tr><td>6 Automation Workflows</td><td>Quote Follow-Up · New Lead Welcome · Post-Order Review Request · Appointment Reminders · Referral Request · Invoice &amp; Payment Follow-Up.</td></tr>
+          <tr><td>Lead Capture Form</td><td>GHL-native web form connected to your pipeline with embed code for your website.</td></tr>
+          <tr><td>Email &amp; SMS Setup</td><td>Sending email connected, LC Phone or existing number provisioned and tested.</td></tr>
+          <tr><td>QuickBooks Integration</td><td>Zapier connection between GHL and QuickBooks to reduce double-entry and automate invoice triggers.</td></tr>
+          <tr><td>Trello Integration</td><td>GHL won deal → auto-create Trello card. Your team keeps using Trello exactly as they do now.</td></tr>
+          <tr><td>Team Training Session</td><td>One live walkthrough (up to <strong>90 minutes</strong>) covering pipeline, communications, and dashboard. Recording provided.</td></tr>
+          <tr><td>30-Day Support Window</td><td>Post-launch email support for questions, small tweaks, and clarifications. Response within 1 business day.</td></tr>
+          <tr class="bonus-row"><td>DBR Campaign <span class="bonus-label">Included</span></td><td>3-touch SMS + email sequence deployed to your full contact database (up to 2,000 contacts). Designed to reactivate past customers and warm leads.</td></tr>
+          <tr class="bonus-row"><td>Supplier Retargeting <span class="bonus-label">Included</span></td><td>Automated follow-up sequence targeting supplier contacts in your database to re-engage and create new opportunities.</td></tr>
+          <tr class="bonus-row"><td>Social Lead Capture <span class="bonus-label">Included</span></td><td>Automation connecting your social media presence to GHL — new social leads captured and entered into the pipeline automatically.</td></tr>
+          <tr class="bonus-row"><td>Performance Guarantee <span class="bonus-label">Included</span></td><td>Tiered performance guarantee tied to DBR campaign results. See Section 2 for full terms.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="section-label">Section 2 — Performance Guarantee</div>
+      <h2>Tiered Performance Guarantee</h2>
+      <p>The following guarantee applies to the DBR campaign component of Option 2 only. Results are measured within 45 days of campaign launch.</p>
+      <div class="guarantee-box">
+        <h3>★ Performance Guarantee Tiers</h3>
+        <p style="font-size:13px;color:#7a5c1a;">If your campaign does not hit the benchmarks below, Upperbound.io will provide the corresponding remedy at no additional charge.</p>
+        <div class="guarantee-tiers">
+          <div class="tier">
+            <div class="tier-label">Tier 1</div>
+            <div class="tier-desc">If fewer than <strong>5%</strong> of contacts respond — we rewrite and relaunch the campaign sequence at no charge.</div>
+          </div>
+          <div class="tier">
+            <div class="tier-label">Tier 2</div>
+            <div class="tier-desc">If fewer than <strong>2 booked appointments</strong> result from the campaign — we run an additional follow-up sequence at no charge.</div>
+          </div>
+          <div class="tier">
+            <div class="tier-label">Tier 3</div>
+            <div class="tier-desc">If zero revenue is attributed to the campaign within 45 days — we provide one additional month of retainer service at no charge.</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px;">Guarantee requires: clean contact list provided by client, GHL account fully active at launch, and client responsive to booked appointments within 24 hours.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Section 3 — Investment</div>
+      <h2>Fees &amp; Payment Terms</h2>
+      <div class="invest-box gold-box">
+        <div class="invest-item">
+          <div class="label">Total Investment</div>
+          <div class="value gold">$3,700</div>
+          <div class="sub">Full Package + DBR Campaign</div>
+        </div>
+        <div class="invest-divider"></div>
+        <div class="invest-item">
+          <div class="label">Deposit at Signing</div>
+          <div class="value">$1,850</div>
+          <div class="sub">50% due within 3 business days of signing</div>
+        </div>
+        <div class="invest-divider"></div>
+        <div class="invest-item">
+          <div class="label">Balance Due at Launch</div>
+          <div class="value">$1,850</div>
+          <div class="sub">Remaining 50% due before campaign goes live</div>
+        </div>
+      </div>
+      <div class="invest-box" style="margin-top:12px;padding:18px 32px;">
+        <div class="invest-item">
+          <div class="label">Monthly Retainer</div>
+          <div class="value">$497<span style="font-size:15px;font-family:'DM Sans',sans-serif;font-weight:300;">/mo</span></div>
+          <div class="sub">90-day initial contract · then month-to-month</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Section 4 — Key Terms</div>
+      <h2>Terms &amp; Conditions</h2>
+      <div class="terms-grid">
+        <div class="term-card">
+          <div class="term-title">Payment</div>
+          <p>$1,850 deposit due within 3 business days of signing. Remaining $1,850 due before campaign launch. Work begins on CRM setup upon deposit receipt. DBR campaign launches upon receipt of full payment.</p>
+        </div>
+        <div class="term-card">
+          <div class="term-title">Retainer</div>
+          <p>$497/month · 90-day initial contract, then month-to-month. Cancel after 90 days with no penalty. Includes Zapier costs. Zapier transfers to client if retainer is cancelled.</p>
+        </div>
+        <div class="term-card">
+          <div class="term-title">Ownership</div>
+          <p>All work product is owned by the client from day one. GHL account is set up in the client's name. Client keeps everything if the engagement ends.</p>
+        </div>
+        <div class="term-card">
+          <div class="term-title">GHL Plan</div>
+          <p>Client sets up their own GHL Agency Plan at $497/mo using Juliet Robinson's (Upperbound.io) affiliate link. 30 days free + 50% off for 3 months currently available.</p>
+        </div>
+        <div class="term-card">
+          <div class="term-title">DBR Contact List</div>
+          <p>Client is responsible for providing a clean, compliant contact list (CSV) of up to 2,000 contacts. List must comply with applicable SMS/email marketing laws (CAN-SPAM, TCPA). Upperbound.io is not liable for contacts opted out prior to campaign launch.</p>
+        </div>
+        <div class="term-card">
+          <div class="term-title">Validity</div>
+          <p>This agreement is valid through <strong>June 30, 2026</strong>. After that date, pricing is subject to change.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Section 5 — Client Acknowledgment</div>
+      <h2>Please Initial to Acknowledge Each Term</h2>
+      <div class="initial-row">
+        <div class="initial-box"><input type="text" id="p2-init-payment" maxlength="5" placeholder="—"/><span class="init-label">Initials</span></div>
+        <div class="initial-text"><strong>Payment Terms:</strong> I understand a $1,850 deposit is due within 3 business days of signing. The remaining $1,850 is due before the DBR campaign launches. CRM work begins on deposit receipt only.</div>
+      </div>
+      <div class="initial-row">
+        <div class="initial-box"><input type="text" id="p2-init-retainer" maxlength="5" placeholder="—"/><span class="init-label">Initials</span></div>
+        <div class="initial-text"><strong>Monthly Retainer:</strong> I understand a $497/month retainer begins after project launch with a 90-day initial commitment, then month-to-month. Cancel after 90 days with no penalty.</div>
+      </div>
+      <div class="initial-row">
+        <div class="initial-box"><input type="text" id="p2-init-ownership" maxlength="5" placeholder="—"/><span class="init-label">Initials</span></div>
+        <div class="initial-text"><strong>Ownership:</strong> I understand all deliverables and the GHL account are owned by me (the client) from day one. I retain everything if this engagement ends.</div>
+      </div>
+      <div class="initial-row">
+        <div class="initial-box"><input type="text" id="p2-init-dbr" maxlength="5" placeholder="—"/><span class="init-label">Initials</span></div>
+        <div class="initial-text"><strong>DBR Contact List:</strong> I confirm I have the right to market to the contacts I provide, and that my list complies with applicable SMS and email marketing laws (CAN-SPAM, TCPA). I accept responsibility for list compliance.</div>
+      </div>
+      <div class="initial-row">
+        <div class="initial-box"><input type="text" id="p2-init-guarantee" maxlength="5" placeholder="—"/><span class="init-label">Initials</span></div>
+        <div class="initial-text"><strong>Performance Guarantee:</strong> I understand the tiered performance guarantee applies to the DBR campaign only and is contingent on providing a clean contact list, having my GHL account active at launch, and responding to booked appointments within 24 hours.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Section 6 — Execution</div>
+      <div class="sig-block">
+        <h3>Client Signature — Option 2</h3>
+        <div class="sig-grid">
+          <div class="field-group"><label for="p2-name">Full Legal Name</label><input type="text" id="p2-name" placeholder="Your full name" autocomplete="name"/></div>
+          <div class="field-group"><label for="p2-title">Title / Role</label><input type="text" id="p2-title" placeholder="e.g. Owner, CEO"/></div>
+          <div class="field-group"><label for="p2-company">Company Name</label><input type="text" id="p2-company" placeholder="Elevation Marketing"/></div>
+          <div class="field-group"><label for="p2-email">Email Address</label><input type="email" id="p2-email" placeholder="your@email.com" autocomplete="email"/></div>
+          <div class="field-group"><label for="p2-date">Date of Signing</label><input type="date" id="p2-date"/></div>
+          <div class="typed-sig-wrap">
+            <label style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:600;">Electronic Signature</label>
+            <span class="typed-sig-note">Type your full name below. Your typed name constitutes a legally binding electronic signature.</span>
+            <input type="text" class="typed-sig-field" id="p2-esig" placeholder="Sign here — type your full name" autocomplete="off"/>
+          </div>
+          <div class="sig-agree">
+            <input type="checkbox" id="p2-agree"/>
+            <label for="p2-agree">By checking this box and submitting, I agree to the <strong>Upperbound.io Service Agreement — Option 2 (Full Package + DBR Campaign)</strong> including all payment terms, scope, performance guarantee conditions, and key terms. I understand this is a legally binding agreement and that a $1,850 deposit is required within 3 business days.</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="submit-wrap">
+      <button class="btn-submit" id="submitBtn2" onclick="submitContract(2)">Submit Signed Agreement — Option 2 →</button>
+      <div class="submit-note">Your submission is timestamped and a copy will be sent to juliet@upperbound.io. A deposit invoice for $1,850 will follow within 1 business day.</div>
+      <div class="status-msg success" id="success2">✓ Agreement received! We'll be in touch within 1 business day with your deposit invoice and project kickoff details.</div>
+      <div class="status-msg error" id="error2">Something went wrong. Please email juliet@upperbound.io directly or try again.</div>
+    </div>
+  </div><!-- /panel2 -->
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <span>Upperbound.io · Confidential</span>
+    <span>juliet@upperbound.io · +1 (239) 986-5413</span>
+    <span>Valid through June 30, 2026</span>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+  // ── WEBHOOK URLS — replace with your GHL webhook endpoints ──
+  const WEBHOOK_OPT1 = "https://services.leadconnectorhq.com/hooks/1rm2ijuACKlzPDwbrVRh/webhook-trigger/53518b7d-981a-4ad6-9092-984ed59c0f82";
+  const WEBHOOK_OPT2 = "https://services.leadconnectorhq.com/hooks/1rm2ijuACKlzPDwbrVRh/webhook-trigger/53518b7d-981a-4ad6-9092-984ed59c0f82";
+  // ── FORMSPREE BACKUP — replace with your Formspree form ID ──
+  const FORMSPREE_ID = "YOUR_FORMSPREE_ID";
+
+  // Set today's date on both panels
+  document.addEventListener('DOMContentLoaded', () => {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('p1-date').value = today;
+    document.getElementById('p2-date').value = today;
+  });
+
+  function selectOption(n) {
+    document.getElementById('chooserScreen').style.display = 'none';
+    document.getElementById('panel1').classList.remove('active');
+    document.getElementById('panel2').classList.remove('active');
+    document.getElementById('panel' + n).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goBack() {
+    document.getElementById('panel1').classList.remove('active');
+    document.getElementById('panel2').classList.remove('active');
+    document.getElementById('chooserScreen').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function validatePanel(prefix, initials) {
+    const fields = ['name','email','company','date','esig', ...initials];
+    let valid = true;
+    fields.forEach(f => {
+      const el = document.getElementById(prefix + f);
+      if (!el || !el.value.trim()) {
+        if (el) el.classList.add('invalid');
+        valid = false;
+      } else {
+        if (el) el.classList.remove('invalid');
+      }
+    });
+    const agree = document.getElementById(prefix + 'agree');
+    if (!agree.checked) { agree.style.outline = '2px solid #8b2020'; valid = false; }
+    else { agree.style.outline = ''; }
+    return valid;
+  }
+
+  async function submitContract(n) {
+    const isOpt1 = n === 1;
+    const prefix = 'p' + n + '-';
+    const initials = isOpt1
+      ? ['init-payment','init-retainer','init-ownership','init-exclusions']
+      : ['init-payment','init-retainer','init-ownership','init-dbr','init-guarantee'];
+
+    if (!validatePanel(prefix, initials)) {
+      alert('Please complete all required fields, initials, and the agreement checkbox before submitting.');
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn' + n);
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+
+    const payload = {
+      agreement_option:     n === 1 ? 'Option 1 — CRM Setup Only' : 'Option 2 — Full Package + DBR',
+      client_name:          document.getElementById(prefix + 'name').value.trim(),
+      client_title:         document.getElementById(prefix + 'title').value.trim(),
+      client_company:       document.getElementById(prefix + 'company').value.trim(),
+      client_email:         document.getElementById(prefix + 'email').value.trim(),
+      electronic_signature: document.getElementById(prefix + 'esig').value.trim(),
+      signed_date:          document.getElementById(prefix + 'date').value,
+      agreed_to_terms:      true,
+      initials:             Object.fromEntries(initials.map(k => [k, document.getElementById(prefix + k).value.trim()])),
+      setup_fee:            isOpt1 ? 1500 : 3700,
+      deposit_due:          isOpt1 ? 1500 : 1850,
+      monthly_retainer:     497,
+      validity:             '2026-06-30',
+      submitted_at:         new Date().toISOString(),
+      source:               'contract-form-netlify'
+    };
+
+    const webhookURL = isOpt1 ? WEBHOOK_OPT1 : WEBHOOK_OPT2;
+
+    try {
+      await fetch(webhookURL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      // Formspree backup
+      try {
+        await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch(e) { /* silent fallback fail */ }
+
+      document.getElementById('success' + n).style.display = 'block';
+      document.getElementById('error' + n).style.display = 'none';
+      btn.textContent = '✓ Agreement Submitted';
+      btn.style.background = '#2d5c42';
+    } catch(err) {
+      document.getElementById('error' + n).style.display = 'block';
+      document.getElementById('success' + n).style.display = 'none';
+      btn.disabled = false;
+      btn.textContent = 'Submit Signed Agreement →';
+    }
+  }
+
+  document.querySelectorAll('input').forEach(el => {
+    el.addEventListener('input', () => el.classList.remove('invalid'));
+  });
+</script>
+</body>
+</html>
